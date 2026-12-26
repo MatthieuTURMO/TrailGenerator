@@ -272,9 +272,23 @@ function creerProfil(boucle, couleur) {
   return [dessin, legende];
 }
 
+const fichierGpx = (boucle) =>
+  new File([creerGpx(boucle.coords, nomBoucle(boucle))], nomFichier(boucle), { type: 'application/gpx+xml' });
+
+// Certains navigateurs partagent des fichiers, mais refusent le GPX.
+const partageable = (boucle) => navigator.canShare?.({ files: [fichierGpx(boucle)] }) ?? false;
+
+async function partager(boucle) {
+  try {
+    await navigator.share({ files: [fichierGpx(boucle)] });
+  } catch (erreur) {
+    // AbortError : l'utilisateur a fermé le menu de partage.
+    if (erreur.name !== 'AbortError') afficherMessage('Le partage a échoué. Utilisez « Télécharger le GPX ».', true);
+  }
+}
+
 function telecharger(boucle) {
-  const contenu = creerGpx(boucle.coords, nomBoucle(boucle));
-  const url = URL.createObjectURL(new Blob([contenu], { type: 'application/gpx+xml' }));
+  const url = URL.createObjectURL(fichierGpx(boucle));
   const lien = element('a', { href: url, download: nomFichier(boucle) });
   document.body.append(lien);
   lien.click();
@@ -309,6 +323,7 @@ function afficherBoucles(boucles, cible) {
         : '';
       const pastille = element('span', { className: 'pastille' });
       pastille.style.background = COULEURS[i];
+      const partage = partageable(boucle);
       return element(
         'li',
         { className: 'boucle' },
@@ -333,8 +348,14 @@ function afficherBoucles(boucles, cible) {
         element(
           'div',
           { className: 'actions' },
+          ...(partage
+            ? [element('button', {
+                type: 'button', className: 'principal', textContent: 'Partager le GPX',
+                ariaLabel: `Partager le GPX de la boucle ${i + 1}`, onclick: () => partager(boucle),
+              })]
+            : []),
           element('button', {
-            type: 'button', className: 'principal', textContent: 'Télécharger le GPX',
+            type: 'button', className: partage ? '' : 'principal', textContent: 'Télécharger le GPX',
             ariaLabel: `Télécharger le GPX de la boucle ${i + 1}`, onclick: () => telecharger(boucle),
           }),
           element('button', {

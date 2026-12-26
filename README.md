@@ -27,7 +27,7 @@ La clé est enregistrée en clair dans le `localStorage` de votre navigateur. El
 1. Choisissez le départ : adresse, clic sur la carte ou géolocalisation.
 2. Indiquez la distance (de 1 à 100 km), le D+ et le terrain.
 3. Choisissez « Générer les boucles ».
-4. Comparez les boucles, puis choisissez « Télécharger le GPX ». « Autres propositions » lance une nouvelle recherche.
+4. Comparez les boucles, puis choisissez « Partager le GPX » (si le navigateur le permet) ou « Télécharger le GPX ». « Autres propositions » lance une nouvelle recherche.
 
 Une recherche envoie au plus 30 requêtes d'itinéraire. Une deuxième recherche lancée aussitôt peut attendre jusqu'à une minute, pour respecter la limite de 40 par minute.
 
@@ -36,6 +36,15 @@ openrouteservice ne permet pas de demander un D+ précis : l'application essaie 
 ## Importer dans Garmin Connect
 
 Les noms des menus peuvent varier selon la version.
+
+### Sur iPhone
+
+1. Choisissez « Partager le GPX » sous la boucle voulue.
+2. Dans le menu de partage, choisissez Garmin Connect, puis enregistrez le parcours.
+
+Si Garmin Connect n'apparaît pas, regardez sous « Autres » au bout de la rangée d'applications. S'il n'y est pas non plus, passez par un ordinateur.
+
+### Sur ordinateur
 
 1. Sur ordinateur, ouvrez https://connect.garmin.com et connectez-vous.
 2. Dans le menu, ouvrez « Entraînement », puis « Parcours ».
