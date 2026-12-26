@@ -50,6 +50,14 @@ for (const [nom, viewport] of [['ordinateur', { width: 1280, height: 900 }], ['m
     viewport, locale: 'fr-FR', hasTouch: nom === 'mobile', permissions: ['geolocation'],
     geolocation: { latitude: 45.76, longitude: 4.85 },
   });
+  // Le mobile simule un navigateur qui partage les GPX, l'ordinateur un navigateur qui les refuse.
+  await contexte.addInitScript((accepte) => {
+    navigator.canShare = () => accepte;
+    navigator.share = async ({ files: [fichier] }) => {
+      window.partage = { nom: fichier.name, type: fichier.type, texte: await fichier.text() };
+      if (window.echecPartage) throw new DOMException('', window.echecPartage);
+    };
+  }, nom === 'mobile');
   const page = await contexte.newPage();
   const console_ = [];
   const imprevues = [];
@@ -135,6 +143,23 @@ for (const [nom, viewport] of [['ordinateur', { width: 1280, height: 900 }], ['m
   assert.equal(lu.erreurs, 0);
   assert.equal(lu.points, 201);
   assert.match(lu.nom, /^Boucle [\d,]+ km \d+ m D\+$/);
+
+  const boutonPartage = page.getByRole('button', { name: 'Partager le GPX de la boucle 1' });
+  assert.equal(await boutonPartage.count(), nom === 'mobile' ? 1 : 0);
+  if (nom === 'mobile') {
+    await boutonPartage.click();
+    await page.waitForFunction(() => window.partage);
+    assert.deepEqual(await page.evaluate(() => window.partage), {
+      nom: fichier.suggestedFilename(), type: 'application/gpx+xml', texte: gpx,
+    });
+    await page.evaluate(() => { window.echecPartage = 'AbortError'; });
+    await boutonPartage.click();
+    await page.waitForTimeout(100);
+    assert.doesNotMatch(await page.locator('#message').textContent(), /partage/);
+    await page.evaluate(() => { window.echecPartage = 'NotAllowedError'; });
+    await boutonPartage.click();
+    await message('Le partage a échoué');
+  }
 
   // Une deuxième recherche immédiate bute sur la limite par minute, même après rechargement.
   await page.reload();
