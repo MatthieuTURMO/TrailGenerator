@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.heigit.org; img-src 'self' data: https://tile.openstreetmap.org; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>TrailGenerator : boucles de course à pied</title>
+  <meta name="description" content="Génère des boucles de course à pied selon la distance et le dénivelé, exportables en GPX.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>TrailGenerator</h1>
+    <p>Des boucles à la bonne distance et au bon dénivelé, prêtes pour votre montre.</p>
+  </header>
+
+  <main>
+    <div class="panneau">
+      <details id="bloc-cle">
+        <summary>Clé API <span id="etat-cle"></span></summary>
+        <form id="form-cle">
+          <label for="cle">Clé openrouteservice</label>
+          <div class="ligne">
+            <input id="cle" type="password" autocomplete="off" spellcheck="false" aria-describedby="aide-cle">
+            <button type="submit">Enregistrer</button>
+          </div>
+          <p id="aide-cle" class="aide">Clé gratuite à créer sur
+            <a href="https://account.heigit.org" target="_blank" rel="noopener">account.heigit.org</a>.
+            Elle reste dans ce navigateur et n’est envoyée qu’à api.heigit.org.</p>
+          <button type="button" id="effacer-cle">Effacer la clé</button>
+        </form>
+      </details>
+
+      <form id="form-adresse">
+        <label for="adresse">Adresse de départ</label>
+        <div class="ligne">
+          <input id="adresse" type="search" autocomplete="street-address" placeholder="Ex. : place Bellecour, Lyon">
+          <button type="submit" id="chercher-adresse">Chercher</button>
+        </div>
+        <ul id="lieux" aria-label="Adresses trouvées" hidden></ul>
+        <button type="button" id="geolocaliser">Utiliser ma position</button>
+        <p class="aide">Vous pouvez aussi cliquer sur la carte.</p>
+        <p id="depart">Aucun départ choisi</p>
+      </form>
+
+      <form id="form-boucle">
+        <div class="champs">
+          <div>
+            <label for="distance">Distance (km)</label>
+            <input id="distance" type="number" min="1" max="100" step="0.1" value="10" required inputmode="decimal">
+          </div>
+          <div>
+            <label for="denivele">Dénivelé positif (m)</label>
+            <input id="denivele" type="number" min="0" max="10000" step="1" value="200" required inputmode="numeric">
+          </div>
+        </div>
+        <fieldset>
+          <legend>Terrain</legend>
+          <label><input type="radio" name="terrain" value="route" checked> Route</label>
+          <label><input type="radio" name="terrain" value="trail"> Trail</label>
+        </fieldset>
+        <button type="submit" id="generer" class="principal">Générer les boucles</button>
+      </form>
+
+      <div id="progression" hidden>
+        <label for="barre" id="texte-progression">Recherche en cours…</label>
+        <progress id="barre"></progress>
+        <button type="button" id="annuler">Annuler</button>
+      </div>
+      <p id="message" role="status"></p>
+    </div>
+
+    <div id="carte" role="region" aria-label="Carte des boucles"></div>
+
+    <section id="resultats" aria-labelledby="titre-resultats" hidden>
+      <div class="entete-resultats">
+        <h2 id="titre-resultats">Boucles proposées</h2>
+        <button type="button" id="autres">Autres propositions</button>
+      </div>
+      <ol id="liste"></ol>
+    </section>
+  </main>
+
+  <footer>
+    Itinéraires et adresses : © <a href="https://openrouteservice.org">openrouteservice.org</a> par
+    <a href="https://heigit.org">HeiGIT</a>.
+    Données : © <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a>.
+    Vérifiez toujours l’accès et la sécurité du parcours.
+  </footer>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "trailgenerator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "test:navigateur": "node tests/navigateur.mjs"
+  }
+}
