@@ -130,6 +130,27 @@ for (const [nom, viewport] of [['ordinateur', { width: 1280, height: 900 }], ['m
   const cadre = await page.locator('#carte').boundingBox();
   assert.ok(cadre.y >= -1 && cadre.y + cadre.height <= viewport.height + 1, 'carte hors écran');
 
+  const departAvant = await page.locator('#depart').textContent();
+  // Centre de la boucle active par rapport à celui de la carte, une fois le recentrage animé terminé.
+  const decalage = () => page.evaluate(() => {
+    const centre = (el) => { const r = el.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; };
+    const [a, b] = [centre(document.querySelector('#carte path[stroke-width="6"]')), centre(document.querySelector('#carte'))];
+    return Math.hypot(a[0] - b[0], a[1] - b[1]);
+  });
+  await page.waitForTimeout(500);
+  assert.ok((await decalage()) < 5, 'boucle décentrée');
+  await page.getByRole('button', { name: 'Agrandir la carte' }).click();
+  assert.deepEqual(await page.locator('#carte').boundingBox(), { x: 0, y: 0, ...viewport });
+  assert.ok((await decalage()) < 5, 'boucle décentrée après agrandissement');
+  await page.screenshot({ path: join(RACINE, 'captures', `${nom}-carte.png`) });
+  await page.getByRole('button', { name: 'Réduire la carte' }).click();
+  assert.deepEqual(await page.locator('#carte').boundingBox(), cadre);
+  await page.getByRole('button', { name: 'Agrandir la carte' }).click();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Agrandir la carte' }).waitFor();
+  assert.equal(await page.locator('[inert]').count(), 0);
+  assert.equal(await page.locator('#depart').textContent(), departAvant);
+
   const [fichier] = await Promise.all([
     page.waitForEvent('download'),
     page.getByRole('button', { name: 'Télécharger le GPX de la boucle 1' }).click(),
