@@ -1,6 +1,7 @@
 import { chercherAdresse, demanderBoucle } from './api.js';
 import { cibleAtteinte, distancesCumulees, ecarts } from './boucles.js';
 import { attendreCreneau } from './debit.js';
+import { lienGoogleMaps } from './googlemaps.js';
 import { creerGpx, nomBoucle, nomFichier } from './gpx.js';
 import { BUDGET, NB_INITIAL, chercher } from './recherche.js';
 
@@ -322,6 +323,9 @@ function telecharger(boucle) {
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
+// Google Maps accepte 9 étapes, mais seulement 3 dans un navigateur mobile.
+const nbEtapesGoogleMaps = () => (matchMedia('(pointer: coarse)').matches ? 3 : 9);
+
 function activer(index) {
   [...$('liste').children].forEach((fiche, i) => {
     fiche.classList.toggle('active', i === index);
@@ -389,6 +393,11 @@ function afficherBoucles(boucles, cible) {
               activer(i);
               $('carte').scrollIntoView({ block: 'nearest' });
             },
+          }),
+          element('a', {
+            className: 'bouton', textContent: 'Ouvrir dans Google Maps', target: '_blank', rel: 'noopener noreferrer',
+            href: lienGoogleMaps(boucle.coords, nbEtapesGoogleMaps()),
+            ariaLabel: `Ouvrir dans Google Maps la boucle ${i + 1} (nouvel onglet)`,
           }),
         ),
       );

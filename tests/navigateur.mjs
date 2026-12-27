@@ -47,7 +47,7 @@ await mkdir(join(RACINE, 'captures'), { recursive: true });
 
 for (const [nom, viewport] of [['ordinateur', { width: 1280, height: 900 }], ['mobile', { width: 390, height: 844 }]]) {
   const contexte = await navigateur.newContext({
-    viewport, locale: 'fr-FR', hasTouch: nom === 'mobile', permissions: ['geolocation'],
+    viewport, locale: 'fr-FR', hasTouch: nom === 'mobile', isMobile: nom === 'mobile', permissions: ['geolocation'],
     geolocation: { latitude: 45.76, longitude: 4.85 },
   });
   // Le mobile simule un navigateur qui partage les GPX, l'ordinateur un navigateur qui les refuse.
@@ -164,6 +164,12 @@ for (const [nom, viewport] of [['ordinateur', { width: 1280, height: 900 }], ['m
   assert.equal(lu.erreurs, 0);
   assert.equal(lu.points, 201);
   assert.match(lu.nom, /^Boucle [\d,]+ km \d+ m D\+$/);
+
+  const lienMaps = page.getByRole('link', { name: 'Ouvrir dans Google Maps la boucle 1' });
+  assert.equal(await page.locator('.actions a').count(), 3);
+  assert.equal(await lienMaps.getAttribute('target'), '_blank');
+  const etapes = new URL(await lienMaps.getAttribute('href')).searchParams.get('waypoints').split('|');
+  assert.equal(etapes.length, nom === 'mobile' ? 3 : 9);
 
   const boutonPartage = page.getByRole('button', { name: 'Partager le GPX de la boucle 1' });
   assert.equal(await boutonPartage.count(), nom === 'mobile' ? 1 : 0);

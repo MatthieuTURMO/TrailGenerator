@@ -35,6 +35,8 @@ Une recherche envoie au plus 30 requêtes d'itinéraire. Une deuxième recherche
 
 openrouteservice ne permet pas de demander un D+ précis : l'application essaie une vingtaine de boucles, corrige la distance des meilleures et garde les plus proches. Si la cible est hors de portée depuis ce départ, elle affiche la meilleure boucle et l'écart.
 
+« Ouvrir dans Google Maps » donne un aperçu à pied de la boucle dans un nouvel onglet. Google Maps n'accepte que quelques points de passage (3 sur un téléphone ou une tablette, 9 sur ordinateur) et recalcule le chemin entre eux : il peut s'écarter de la boucle, surtout sur les sentiers. Pour courir, utilisez le GPX. Le départ et ces points ne sont transmis à Google que si vous ouvrez le lien.
+
 ## Importer dans Garmin Connect
 
 Les noms des menus peuvent varier selon la version.

@@ -5,6 +5,7 @@ import {
   selectionner, versBoucle,
 } from '../js/boucles.js';
 import { REQUETES_PAR_MINUTE, attendreCreneau, etatDebit } from '../js/debit.js';
+import { lienGoogleMaps } from '../js/googlemaps.js';
 import { creerGpx, echapperXml, nomBoucle, nomFichier } from '../js/gpx.js';
 
 const carre = (lon, lat, cote = 0.01) => [
@@ -74,6 +75,20 @@ test('GPX : trace 1.1 avec altitudes, nom lisible, XML échappé', () => {
   assert.match(gpx, /<trkpt lat="45\.000000" lon="5\.010000"><ele>110\.0<\/ele><\/trkpt>/);
   assert.match(gpx, /<name>L&apos;été &amp; &lt;&quot;ça&quot;&gt;<\/name>/);
   assert.equal(echapperXml('a\u0000b\u0008c🏃'), 'abc🏃');
+});
+
+test('Google Maps : départ, arrivée et étapes réparties dans l’ordre', () => {
+  const coords = Array.from({ length: 101 }, (_, i) => [5 + i / 1000, 45, 100]);
+  const url = new URL(lienGoogleMaps(coords, 3));
+  assert.equal(url.origin + url.pathname, 'https://www.google.com/maps/dir/');
+  const { waypoints, ...reste } = Object.fromEntries(url.searchParams);
+  assert.deepEqual(reste, {
+    api: '1', origin: '45.000000,5.000000', destination: '45.000000,5.100000', travelmode: 'walking',
+  });
+  const longitudes = waypoints.split('|').map((p) => Number(p.split(',')[1]));
+  assert.equal(longitudes.length, 3);
+  longitudes.forEach((lon, i) => assert.ok(Math.abs(lon - (5 + 0.025 * (i + 1))) <= 0.0011));
+  assert.ok(lienGoogleMaps(coords.map(([lon, lat]) => [lon - 170, -lat]), 9).length < 2048);
 });
 
 test('débit : 40 envois par minute, états invalides ignorés', () => {
