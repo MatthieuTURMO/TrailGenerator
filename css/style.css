@@ -61,7 +61,10 @@ progress { width: 100%; accent-color: var(--accent); }
 #message:not(:empty) { border: 1px solid var(--trait); border-radius: 6px; padding: 0.75rem; background: var(--surface); }
 #message.erreur { border-color: #a32020; color: #8a1717; }
 
-#carte { height: 45vh; min-height: 280px; border-radius: 6px; z-index: 0; }
+/* Sans position ici, Leaflet en ajoute une en ligne, qui bloquerait l'agrandissement. */
+#carte { position: relative; height: 45vh; min-height: 280px; border-radius: 6px; z-index: 0; }
+.carte-agrandie { overflow: hidden; }
+.carte-agrandie #carte { position: fixed; inset: 0; z-index: 1; height: auto; min-height: 0; border-radius: 0; }
 
 .entete-resultats { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
 #liste { display: grid; gap: 1rem; margin: 0.75rem 0 0; padding: 0; list-style: none; }

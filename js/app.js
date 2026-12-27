@@ -79,6 +79,32 @@ const curseur = L.circleMarker([0, 0], {
   radius: 7, color: '#fff', weight: 2, fillColor: '#1b2a22', fillOpacity: 1, interactive: false,
 });
 
+// Agrandissement en CSS : Safari sur iPhone ne permet pas le plein écran natif hors vidéo.
+const boutonAgrandir = element('button', { type: 'button', textContent: 'Agrandir', ariaLabel: 'Agrandir la carte' });
+
+function agrandirCarte(active) {
+  document.body.classList.toggle('carte-agrandie', active);
+  // Le reste de la page est masqué par la carte : le clavier ne doit pas y aller.
+  document.querySelectorAll('header, footer, main > :not(#carte)').forEach((el) => { el.inert = active; });
+  boutonAgrandir.textContent = active ? 'Réduire' : 'Agrandir';
+  boutonAgrandir.ariaLabel = `${boutonAgrandir.textContent} la carte`;
+  carte.invalidateSize({ animate: false });
+  if (!active) $('carte').scrollIntoView({ block: 'nearest' });
+}
+
+boutonAgrandir.addEventListener('click', () => agrandirCarte(!document.body.classList.contains('carte-agrandie')));
+document.addEventListener('keydown', ({ key }) => {
+  if (key === 'Escape' && document.body.classList.contains('carte-agrandie')) agrandirCarte(false);
+});
+const controleAgrandir = L.control({ position: 'topright' });
+controleAgrandir.onAdd = () => {
+  const boite = element('div', {}, boutonAgrandir);
+  // Sans cela, un clic sur le bouton choisirait aussi un départ.
+  L.DomEvent.disableClickPropagation(boite);
+  return boite;
+};
+controleAgrandir.addTo(carte);
+
 // --- Clé API ---
 
 function afficherEtatCle() {

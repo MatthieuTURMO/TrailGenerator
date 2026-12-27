@@ -29,6 +29,8 @@ La clé est enregistrée en clair dans le `localStorage` de votre navigateur. El
 3. Choisissez « Générer les boucles ».
 4. Comparez les boucles, puis choisissez « Télécharger le GPX » ou « Partager le GPX » (si le navigateur le permet). « Autres propositions » lance une nouvelle recherche.
 
+Le bouton « Agrandir », sur la carte, l’affiche sur toute la page. « Réduire » ou la touche Échap revient à la vue normale.
+
 Une recherche envoie au plus 30 requêtes d'itinéraire. Une deuxième recherche lancée aussitôt peut attendre jusqu'à une minute, pour respecter la limite de 40 par minute.
 
 openrouteservice ne permet pas de demander un D+ précis : l'application essaie une vingtaine de boucles, corrige la distance des meilleures et garde les plus proches. Si la cible est hors de portée depuis ce départ, elle affiche la meilleure boucle et l'écart.
