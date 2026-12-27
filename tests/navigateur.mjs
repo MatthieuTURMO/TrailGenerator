@@ -146,6 +146,7 @@ for (const [nom, viewport] of [['ordinateur', { width: 1280, height: 900 }], ['m
 
   const boutonPartage = page.getByRole('button', { name: 'Partager le GPX de la boucle 1' });
   assert.equal(await boutonPartage.count(), nom === 'mobile' ? 1 : 0);
+  assert.equal(await page.locator('.actions').first().locator('button').first().textContent(), 'Télécharger le GPX');
   if (nom === 'mobile') {
     await boutonPartage.click();
     await page.waitForFunction(() => window.partage);

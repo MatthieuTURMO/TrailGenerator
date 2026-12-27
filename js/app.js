@@ -323,7 +323,6 @@ function afficherBoucles(boucles, cible) {
         : '';
       const pastille = element('span', { className: 'pastille' });
       pastille.style.background = COULEURS[i];
-      const partage = partageable(boucle);
       return element(
         'li',
         { className: 'boucle' },
@@ -348,16 +347,16 @@ function afficherBoucles(boucles, cible) {
         element(
           'div',
           { className: 'actions' },
-          ...(partage
+          element('button', {
+            type: 'button', className: 'principal', textContent: 'Télécharger le GPX',
+            ariaLabel: `Télécharger le GPX de la boucle ${i + 1}`, onclick: () => telecharger(boucle),
+          }),
+          ...(partageable(boucle)
             ? [element('button', {
-                type: 'button', className: 'principal', textContent: 'Partager le GPX',
+                type: 'button', textContent: 'Partager le GPX',
                 ariaLabel: `Partager le GPX de la boucle ${i + 1}`, onclick: () => partager(boucle),
               })]
             : []),
-          element('button', {
-            type: 'button', className: partage ? '' : 'principal', textContent: 'Télécharger le GPX',
-            ariaLabel: `Télécharger le GPX de la boucle ${i + 1}`, onclick: () => telecharger(boucle),
-          }),
           element('button', {
             type: 'button', className: 'voir', textContent: 'Voir sur la carte',
             ariaLabel: `Voir sur la carte la boucle ${i + 1}`, onclick: () => {

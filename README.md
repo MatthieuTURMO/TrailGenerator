@@ -27,7 +27,7 @@ La clé est enregistrée en clair dans le `localStorage` de votre navigateur. El
 1. Choisissez le départ : adresse, clic sur la carte ou géolocalisation.
 2. Indiquez la distance (de 1 à 100 km), le D+ et le terrain.
 3. Choisissez « Générer les boucles ».
-4. Comparez les boucles, puis choisissez « Partager le GPX » (si le navigateur le permet) ou « Télécharger le GPX ». « Autres propositions » lance une nouvelle recherche.
+4. Comparez les boucles, puis choisissez « Télécharger le GPX » ou « Partager le GPX » (si le navigateur le permet). « Autres propositions » lance une nouvelle recherche.
 
 Une recherche envoie au plus 30 requêtes d'itinéraire. Une deuxième recherche lancée aussitôt peut attendre jusqu'à une minute, pour respecter la limite de 40 par minute.
 
