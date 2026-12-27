@@ -30,7 +30,7 @@ label, legend, summary { font-weight: 600; }
 summary { min-height: 44px; padding: 0.6rem 0; cursor: pointer; }
 #etat-cle { color: var(--encre-douce); font-weight: 400; }
 
-input, button {
+input, button, .bouton {
   min-height: 44px;
   border: 1px solid var(--trait);
   border-radius: 6px;
@@ -41,7 +41,8 @@ input, button {
 }
 input:not([type='radio']) { width: 100%; }
 button { cursor: pointer; }
-button:hover { border-color: var(--accent); }
+.bouton { display: inline-flex; align-items: center; text-decoration: none; }
+button:hover, .bouton:hover { border-color: var(--accent); }
 button:disabled { opacity: 0.55; cursor: default; }
 :focus-visible { outline: 3px solid #1d5fd1; outline-offset: 2px; }
 .principal { border-color: var(--accent); color: #fff; background: var(--accent); font-weight: 600; }
