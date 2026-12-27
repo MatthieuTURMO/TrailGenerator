@@ -39,10 +39,11 @@ Les noms des menus peuvent varier selon la version.
 
 ### Sur iPhone
 
-1. Choisissez « Partager le GPX » sous la boucle voulue.
-2. Dans le menu de partage, choisissez Garmin Connect, puis enregistrez le parcours.
+1. Choisissez « Télécharger le GPX » sous la boucle voulue.
+2. Ouvrez le fichier dans l'application Fichiers (dossier Téléchargements), puis touchez l'icône de partage.
+3. Choisissez Garmin Connect, puis enregistrez le parcours.
 
-Si Garmin Connect n'apparaît pas, regardez sous « Autres » au bout de la rangée d'applications. S'il n'y est pas non plus, passez par un ordinateur.
+« Partager le GPX » sert à envoyer le fichier par message, e-mail ou AirDrop. Garmin Connect peut être absent de ce menu quand le partage part du navigateur ([bug WebKit 261498](https://bugs.webkit.org/show_bug.cgi?id=261498)).
 
 ### Sur ordinateur
 
